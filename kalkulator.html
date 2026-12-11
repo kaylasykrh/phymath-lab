@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kalkulator Scientific | PhyMath Lab</title>
+    <meta name="description" content="Kalkulator scientific dan grafik fungsi interaktif untuk matematika fisika.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/mathjs@13.2.0/lib/browser/math.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+    <style>
+        /* NAVBAR */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid #e4eee9;
+        }
+
+        .nav-container {
+            width: min(1150px, calc(100% - 40px));
+            min-height: 76px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .navbar .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+            color: #304253;
+            text-decoration: none;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .navbar .logo strong {
+            color: #579f88;
+        }
+
+        .logo-symbol {
+            width: 39px;
+            height: 39px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #bcebd9, #f8c9df);
+            color: #355f56;
+            font-size: 24px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 5px;
+        }
+
+        .nav-menu a {
+            padding: 10px 12px;
+            border-radius: 10px;
+            color: #687a89;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: 0.2s ease;
+        }
+
+        .nav-menu a:hover {
+            background: #f0f8f4;
+            color: #438a74;
+        }
+
+        .nav-menu a.active {
+            background: #e4f5ed;
+            color: #438a74;
+        }
+
+        /* HERO */
+        .page-hero {
+            padding: 60px 0 45px;
+            background: linear-gradient(135deg, #f4fbf7, #fff5f9 58%, #f1f8ff);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-container {
+            width: min(1100px, calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+            color: var(--text-light);
+            font-size: 11px;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-dark);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .page-hero h1 {
+            margin: 12px 0;
+            font-size: clamp(32px, 5vw, 46px);
+            line-height: 1.2;
+            letter-spacing: -1.4px;
+        }
+
+        .page-hero p {
+            max-width: 700px;
+            color: var(--text-soft);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* KALKULATOR */
+        .calculator-section {
+            padding: 55px 0 85px;
+        }
+
+        .calculator-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+            gap: 25px;
+            align-items: start;
+        }
+
+        .tool-card {
+            min-width: 0;
+            padding: 25px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            box-shadow: 0 8px 28px rgba(65, 101, 91, 0.07);
+        }
+
+        .tool-heading {
+            margin-bottom: 20px;
+        }
+
+        .tool-heading h2 {
+            margin-bottom: 7px;
+            font-size: 19px;
+        }
+
+        .tool-heading p {
+            color: var(--text-soft);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .calculator-display {
+            min-height: 105px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 18px;
+            padding: 18px;
+            border: 1px solid #dcedE8;
+            border-radius: 15px;
+            background: #f4faf6;
+            overflow-wrap: anywhere;
+        }
+
+        .display-expression {
+            color: var(--text-soft);
+            font-size: 12px;
+            min-height: 18px;
+        }
+
+        .display-result {
+            color: var(--text);
+            font-size: clamp(24px, 4vw, 32px);
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .calculator-status {
+            min-height: 18px;
+            margin: -8px 0 12px;
+            color: var(--text-light);
+            font-size: 11px;
+        }
+
+        .calculator-status.error,
+        .graph-message.error {
+            color: #b45353;
+        }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .key {
+            min-width: 0;
+            min-height: 47px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: #fff;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .key:hover {
+            background: #f1f8f5;
+            transform: translateY(-1px);
+        }
+
+        .key.function {
+            background: #f8f0f4;
+            color: var(--primary-dark);
+        }
+
+        .key.operator {
+            background: #e7f2fc;
+            color: var(--primary-dark);
+        }
+
+        .key.clear {
+            background: #fbe8ef;
+            color: #a65e70;
+        }
+
+        .key.equals {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .angle-setting {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 15px;
+            color: var(--text-soft);
+            font-size: 12px;
+        }
+
+        .angle-setting select,
+        .graph-controls input,
+        #functionInput {
+            min-width: 0;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #fff;
+            color: var(--text);
+            outline: none;
+            font-family: inherit;
+        }
+
+        .graph-form {
+            display: grid;
+            gap: 14px;
+        }
+
+        .field-label {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--text-soft);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .graph-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .graph-controls input {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .graph-controls input:focus,
+        .angle-setting select:focus,
+        #functionInput:focus {
+            border-color: var(--primary);
+        }
+
+        .graph-button {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+        }
+
+        .graph-message {
+            min-height: 18px;
+            color: var(--text-soft);
+            font-size: 11px;
+            margin-top: 12px;
+        }
+
+        .chart-wrap {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            margin-top: 20px;
+        }
+
+        .graph-examples {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .example-button {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #fff8e7;
+            color: var(--primary-dark);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .example-button:hover {
+            background: var(--primary-light);
+        }
+
+        .tool-note {
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 12px;
+            background: #f1f8f5;
+            color: var(--text-soft);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .tool-note code {
+            padding: 2px 5px;
+            border-radius: 5px;
+            background: #fff;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1000px) {
+            .nav-container {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 10px;
+                padding: 15px 0;
+            }
+
+            .nav-menu {
+                width: 100%;
+                justify-content: flex-start;
+                flex-wrap: wrap;
+            }
+
+            .nav-menu a {
+                padding: 9px 10px;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .calculator-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .page-container {
+                width: calc(100% - 28px);
+            }
+
+            .tool-card {
+                padding: 17px;
+            }
+
+            .keypad {
+                gap: 6px;
+            }
+
+            .key {
+                min-height: 43px;
+                font-size: 12px;
+            }
+
+            .chart-wrap {
+                height: 270px;
+            }
+
+            .nav-menu {
+                gap: 2px;
+            }
+
+            .nav-menu a {
+                font-size: 11px;
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGASI UTAMA -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="index.html" class="logo">
+                <span class="logo-symbol">Φ</span>
+                <span>PhyMath <strong>Lab</strong></span>
+            </a>
+
+            <nav class="nav-menu">
+                <a href="index.html">Beranda</a>
+                <a href="materi.html">Materi</a>
+                <a href="kalkulator.html" class="active">Kalkulator</a>
+                <a href="simulasi.html">Simulasi</a>
+                <a href="penerapan.html">Penerapan</a>
+                <a href="media.html">Media</a>
+                <a href="tentang.html">Tentang</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="page-hero">
+            <div class="page-container">
+
+                <div class="breadcrumb">
+                    <a href="index.html">Beranda</a>
+                    <span>/</span>
+                    <span>Kalkulator</span>
+                </div>
+
+                <span class="section-label">HITUNG DAN VISUALISASIKAN</span>
+                <h1>Kalkulator scientific</h1>
+
+                <p>
+                    Lakukan perhitungan matematika dan gambarkan fungsi
+                    menjadi grafik. Alat ini dirancang untuk membantu
+                    eksplorasi matematika fisika secara interaktif.
+                </p>
+
+            </div>
+        </section>
+
+        <section class="calculator-section">
+            <div class="page-container">
+
+                <div class="calculator-layout">
+
+                    <!-- KALKULATOR SCIENTIFIC -->
+                    <section class="tool-card">
+
+                        <div class="tool-heading">
+                            <h2>Kalkulator scientific</h2>
+                            <p>
+                                Gunakan tombol untuk menyusun ekspresi
+                                matematika, kemudian tekan = untuk menghitung.
+                            </p>
+                        </div>
+
+                        <div class="angle-setting">
+                            <label for="angleMode">Mode sudut</label>
+                            <select id="angleMode">
+                                <option value="deg">Derajat (DEG)</option>
+                                <option value="rad">Radian (RAD)</option>
+                            </select>
+                        </div>
+
+                        <div class="calculator-display">
+                            <div class="display-expression" id="expression">0</div>
+                            <div class="display-result" id="result" aria-live="polite">0</div>
+                        </div>
+
+                        <div class="calculator-status" id="calcStatus" aria-live="polite">
+                            Siap menghitung.
+                        </div>
+
+                        <div class="keypad" id="keypad">
+                            <button type="button" class="key clear" data-action="clear">AC</button>
+                            <button type="button" class="key function" data-action="delete">DEL</button>
+                            <button type="button" class="key function" data-value="(">(</button>
+                            <button type="button" class="key function" data-value=")">)</button>
+                            <button type="button" class="key operator" data-value="/">÷</button>
+
+                            <button type="button" class="key function" data-value="sin(">sin</button>
+                            <button type="button" class="key function" data-value="cos(">cos</button>
+                            <button type="button" class="key function" data-value="tan(">tan</button>
+                            <button type="button" class="key function" data-value="sqrt(">√</button>
+                            <button type="button" class="key operator" data-value="*">×</button>
+
+                            <button type="button" class="key" data-value="7">7</button>
+                            <button type="button" class="key" data-value="8">8</button>
+                            <button type="button" class="key" data-value="9">9</button>
+                            <button type="button" class="key function" data-value="^">xʸ</button>
+                            <button type="button" class="key operator" data-value="-">−</button>
+
+                            <button type="button" class="key" data-value="4">4</button>
+                            <button type="button" class="key" data-value="5">5</button>
+                            <button type="button" class="key" data-value="6">6</button>
+                            <button type="button" class="key function" data-value="log10(">log</button>
+                            <button type="button" class="key operator" data-value="+">+</button>
+
+                            <button type="button" class="key" data-value="1">1</button>
+                            <button type="button" class="key" data-value="2">2</button>
+                            <button type="button" class="key" data-value="3">3</button>
+                            <button type="button" class="key function" data-value="ln(">ln</button>
+                            <button type="button" class="key function" data-value="pi">π</button>
+
+                            <button type="button" class="key" data-value="0">0</button>
+                            <button type="button" class="key" data-value=".">.</button>
+                            <button type="button" class="key function" data-value="e">e</button>
+                            <button type="button" class="key function" data-value="ans">ANS</button>
+                            <button type="button" class="key equals" data-action="calculate">=</button>
+                        </div>
+
+                        <div class="tool-note">
+                            <strong>Catatan:</strong> Untuk fungsi seperti
+                            sin, cos, tan, sqrt, log, dan ln, masukkan
+                            argumennya setelah nama fungsi. Contoh:
+                            <code>sin(30)</code> atau <code>sqrt(25)</code>.
+                        </div>
+
+                    </section>
+
+                    <!-- GRAFIK FUNGSI -->
+                    <section class="tool-card">
+
+                        <div class="tool-heading">
+                            <h2>Grafik Fungsi</h2>
+                            <p>
+                                Masukkan fungsi y terhadap x, atur rentang
+                                sumbu, lalu tekan gambar grafik.
+                            </p>
+                        </div>
+
+                        <form class="graph-form" id="graphForm">
+                            <div>
+                                <label class="field-label" for="functionInput">
+                                    Fungsi y = f(x)
+                                </label>
+
+                                <input
+                                    id="functionInput"
+                                    type="text"
+                                    value="sin(x)"
+                                    placeholder="Contoh: x^2 - 2*x + 1"
+                                    autocomplete="off"
+                                    required
+                                    style="width:100%;box-sizing:border-box;"
+                                >
+                            </div>
+
+                            <div class="graph-controls">
+                                <div>
+                                    <label class="field-label" for="xMin">X minimum</label>
+                                    <input id="xMin" type="number" value="-10" step="any" required>
+                                </div>
+
+                                <div>
+                                    <label class="field-label" for="xMax">X maksimum</label>
+                                    <input id="xMax" type="number" value="10" step="any" required>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="button button-primary graph-button">
+                                Gambar Grafik →
+                            </button>
+                        </form>
+
+                        <div class="graph-message" id="graphMessage" aria-live="polite">
+                            Grafik awal: y = sin(x)
+                        </div>
+
+                        <div class="chart-wrap">
+                            <canvas id="functionChart" role="img" aria-label="Grafik fungsi matematika"></canvas>
+                        </div>
+
+                        <div class="graph-examples">
+                            <button type="button" class="example-button" data-function="x^2">y = x²</button>
+                            <button type="button" class="example-button" data-function="sin(x)">y = sin(x)</button>
+                            <button type="button" class="example-button" data-function="cos(x)">y = cos(x)</button>
+                            <button type="button" class="example-button" data-function="exp(-x^2)">y = e⁻ˣ²</button>
+                            <button type="button" class="example-button" data-function="1/x">y = 1/x</button>
+                        </div>
+
+                        <div class="tool-note">
+                            Fungsi yang didukung antara lain <code>x^2</code>,
+                            <code>sin(x)</code>, <code>cos(x)</code>,
+                            <code>sqrt(x)</code>, <code>exp(x)</code>,
+                            dan <code>log(x)</code>. Fungsi trigonometri pada
+                            grafik menggunakan radian.
+                        </div>
+
+                    </section>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <a href="index.html" class="logo footer-logo">
+                <span class="logo-symbol">Φ</span>
+                <span>PhyMath <strong>Lab</strong></span>
+            </a>
+
+            <p>
+                Ruang eksplorasi matematika fisika untuk belajar,
+                menghitung, menyimulasikan, dan memahami dunia nyata.
+            </p>
+
+            <div class="footer-links">
+                <a href="index.html">Beranda</a>
+                <a href="materi.html">Materi</a>
+                <a href="simulasi.html">Simulasi</a>
+                <a href="penerapan.html">Penerapan</a>
+                <a href="media.html">Media</a>
+                <a href="tentang.html">Tentang</a>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 PhyMath Lab</span>
+                <span>Explore Mathematics. Understand Physics.</span>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- PROGRAM KALKULATOR DAN GRAFIK -->
+    <script>
+        const expressionDisplay = document.getElementById("expression");
+        const resultDisplay = document.getElementById("result");
+        const calcStatus = document.getElementById("calcStatus");
+        const angleMode = document.getElementById("angleMode");
+
+        let currentExpression = "";
+        let lastAnswer = 0;
+        let justCalculated = false;
+
+        function updateDisplay() {
+            expressionDisplay.textContent = currentExpression || "0";
+        }
+
+        function showCalcError(message) {
+            calcStatus.textContent = message;
+            calcStatus.classList.add("error");
+        }
+
+        function clearCalcError() {
+            calcStatus.textContent = "Siap menghitung.";
+            calcStatus.classList.remove("error");
+        }
+
+        function appendValue(value) {
+            clearCalcError();
+
+            if (justCalculated && /^[0-9.]$/.test(value)) {
+                currentExpression = "";
+            }
+
+            justCalculated = false;
+            currentExpression += value;
+            updateDisplay();
+        }
+
+        function calculateExpression() {
+            if (!currentExpression.trim()) return;
+
+            try {
+                const scope = {
+                    pi: Math.PI,
+                    e: Math.E,
+                    ans: lastAnswer,
+                    sin: value => angleMode.value === "deg"
+                        ? Math.sin(value * Math.PI / 180)
+                        : Math.sin(value),
+                    cos: value => angleMode.value === "deg"
+                        ? Math.cos(value * Math.PI / 180)
+                        : Math.cos(value),
+                    tan: value => angleMode.value === "deg"
+                        ? Math.tan(value * Math.PI / 180)
+                        : Math.tan(value),
+                    sqrt: Math.sqrt,
+                    log10: Math.log10,
+                    ln: Math.log
+                };
+
+                const parsed = math.parse(currentExpression);
+                const compiled = parsed.compile();
+                const value = compiled.evaluate(scope);
+
+                if (typeof value !== "number" || !Number.isFinite(value)) {
+                    throw new Error("Hasil bukan bilangan real yang terbatas.");
+                }
+
+                lastAnswer = value;
+                resultDisplay.textContent = Number(value.toPrecision(10)).toString();
+                calcStatus.textContent = "Perhitungan berhasil.";
+                calcStatus.classList.remove("error");
+                justCalculated = true;
+
+            } catch (error) {
+                showCalcError("Ekspresi tidak valid. Periksa angka, operator, dan tanda kurung.");
+            }
+        }
+
+        document.getElementById("keypad").addEventListener("click", event => {
+            const button = event.target.closest("button");
+            if (!button) return;
+
+            if (button.dataset.action === "clear") {
+                currentExpression = "";
+                resultDisplay.textContent = "0";
+                justCalculated = false;
+                clearCalcError();
+                updateDisplay();
+                return;
+            }
+
+            if (button.dataset.action === "delete") {
+                currentExpression = currentExpression.slice(0, -1);
+                justCalculated = false;
+                clearCalcError();
+                updateDisplay();
+                return;
+            }
+
+            if (button.dataset.action === "calculate") {
+                calculateExpression();
+                return;
+            }
+
+            if (button.dataset.value) {
+                appendValue(button.dataset.value);
+            }
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.target.matches("input, select, textarea")) return;
+
+            if (/^[0-9.]$/.test(event.key)) {
+                appendValue(event.key);
+            } else if (["+", "-", "*", "/", "^", "(", ")"].includes(event.key)) {
+                appendValue(event.key);
+            } else if (event.key === "Enter" || event.key === "=") {
+                event.preventDefault();
+                calculateExpression();
+            } else if (event.key === "Backspace") {
+                currentExpression = currentExpression.slice(0, -1);
+                updateDisplay();
+            } else if (event.key === "Escape") {
+                currentExpression = "";
+                resultDisplay.textContent = "0";
+                updateDisplay();
+                clearCalcError();
+            }
+        });
+
+        // GRAFIK FUNGSI
+        const chartContext = document.getElementById("functionChart");
+        const graphMessage = document.getElementById("graphMessage");
+        let functionChart = null;
+
+        function showGraphError(message) {
+            graphMessage.textContent = message;
+            graphMessage.classList.add("error");
+        }
+
+        function clearGraphError() {
+            graphMessage.classList.remove("error");
+        }
+
+        function drawGraph() {
+            if (typeof math === "undefined") {
+                showGraphError("Library matematika gagal dimuat. Periksa koneksi internet, lalu muat ulang halaman.");
+                return;
+            }
+
+            if (typeof Chart === "undefined") {
+                showGraphError("Library grafik gagal dimuat. Periksa koneksi internet, lalu muat ulang halaman.");
+                return;
+            }
+
+            const functionText = document.getElementById("functionInput").value.trim();
+            const xMin = Number(document.getElementById("xMin").value);
+            const xMax = Number(document.getElementById("xMax").value);
+
+            if (!functionText) {
+                showGraphError("Masukkan fungsi terlebih dahulu.");
+                return;
+            }
+
+            if (!Number.isFinite(xMin) || !Number.isFinite(xMax) || xMin >= xMax) {
+                showGraphError("Pastikan nilai X minimum lebih kecil daripada X maksimum.");
+                return;
+            }
+
+            if (xMax - xMin > 100000) {
+                showGraphError("Rentang X terlalu besar. Gunakan rentang yang lebih kecil.");
+                return;
+            }
+
+            let compiledFunction;
+
+            try {
+                compiledFunction = math.compile(functionText);
+            } catch (error) {
+                showGraphError("Format fungsi tidak valid. Periksa kembali penulisannya.");
+                return;
+            }
+
+            const points = [];
+            const pointCount = 401;
+            let validCount = 0;
+
+            for (let i = 0; i < pointCount; i++) {
+                const x = xMin + (xMax - xMin) * i / (pointCount - 1);
+
+                try {
+                    const y = compiledFunction.evaluate({ x });
+
+                    if (typeof y === "number" && Number.isFinite(y) && Math.abs(y) < 1e12) {
+                        points.push({ x, y });
+                        validCount++;
+                    } else {
+                        points.push({ x, y: null });
+                    }
+                } catch (error) {
+                    points.push({ x, y: null });
+                }
+            }
+
+            if (validCount < 2) {
+                showGraphError("Fungsi tidak menghasilkan cukup titik untuk digambar pada rentang ini.");
+                return;
+            }
+
+            clearGraphError();
+            graphMessage.textContent = "Grafik: y = " + functionText;
+
+            if (functionChart) {
+                functionChart.destroy();
+            }
+
+            functionChart = new Chart(chartContext, {
+                type: "line",
+                data: {
+                    datasets: [{
+                        label: "y = " + functionText,
+                        data: points,
+                        parsing: false,
+                        borderColor: "#579f88",
+                        backgroundColor: "rgba(139, 205, 181, 0.22)",
+                        borderWidth: 2.5,
+                        pointRadius: 0,
+                        pointHoverRadius: 4,
+                        tension: 0,
+                        spanGaps: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: false,
+                    interaction: {
+                        intersect: false,
+                        mode: "nearest"
+                    },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            labels: {
+                                color: "#687a89",
+                                boxWidth: 18,
+                                font: {
+                                    family: "Plus Jakarta Sans",
+                                    size: 10
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: context => {
+                                    const point = context.raw;
+                                    return "x: " + point.x.toFixed(3) +
+                                        ", y: " + point.y.toFixed(5);
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            type: "linear",
+                            title: {
+                                display: true,
+                                text: "x",
+                                color: "#687a89"
+                            },
+                            grid: {
+                                color: "#e4ebe8"
+                            },
+                            ticks: {
+                                color: "#8b9aa5",
+                                maxTicksLimit: 8
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: "f(x)",
+                                color: "#687a89"
+                            },
+                            grid: {
+                                color: "#e4ebe8"
+                            },
+                            ticks: {
+                                color: "#8b9aa5",
+                                maxTicksLimit: 8
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        document.getElementById("graphForm").addEventListener("submit", event => {
+            event.preventDefault();
+            drawGraph();
+        });
+
+        document.querySelectorAll(".example-button").forEach(button => {
+            button.addEventListener("click", () => {
+                document.getElementById("functionInput").value = button.dataset.function;
+                drawGraph();
+            });
+        });
+
+        drawGraph();
+    </script>
+
+</body>
+</html>

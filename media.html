@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Media pembelajaran PhyMath Lab untuk memahami geofisika, instrumentasi fisika, fisika material, dan energi melalui visualisasi dan persamaan.">
+<title>Media Pembelajaran | PhyMath Lab</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #8af0d9;
+    --green-light: #e0f6eb;
+    --green-dark: #438b74;
+    --pink: #f8c9df;
+    --pink-light: #fff0f6;
+    --blue: #b9d8ff;
+    --blue-light: #eaf3ff;
+    --yellow: #ffe69b;
+    --yellow-light: #fff7dc;
+    --navy: #13263c;
+    --text: #304253;
+    --muted: #687a89;
+    --background: #f8faf9;
+    --border: #e4ece7;
+    --white: #ffffff;
+    --shadow: 0 10px 30px rgba(39, 70, 56, 0.06);
+    --shadow-hover: 0 18px 40px rgba(39, 70, 56, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1140px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(248, 250, 249, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid #e7eeea;
+}
+
+.nav-inner {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
+.brand strong {
+    color: #579f88;
+}
+
+.brand-icon {
+    width: 39px;
+    height: 39px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #c8f5e6, #dceaff);
+    color: #39866f;
+    font-size: 24px;
+}
+
+.navlinks {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 21px;
+    flex-wrap: wrap;
+}
+
+.navlinks a {
+    position: relative;
+    padding: 7px 0;
+    color: #627481;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.navlinks a:hover,
+.navlinks a.active {
+    color: #39866f;
+}
+
+.navlinks a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 2px;
+    border-radius: 5px;
+    background: #579f88;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.media-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 55px 20px 65px;
+    background:
+        radial-gradient(ellipse at 5% 10%, #cdeedb, transparent 40%),
+        radial-gradient(ellipse at 95% 90%, #f8d7e5, transparent 35%),
+        radial-gradient(ellipse at 75% 0%, #dcecff, transparent 30%),
+        #f8faf9;
+}
+
+.media-hero-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.breadcrumb a {
+    color: var(--green-dark);
+    font-weight: 700;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+    color: #438b74;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.section-label::before {
+    content: "";
+    width: 22px;
+    height: 3px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, var(--green-dark), var(--green));
+}
+
+.media-hero h1 {
+    max-width: 800px;
+    margin-bottom: 18px;
+    color: #263e4d;
+    font-size: clamp(32px, 4.5vw, 49px);
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -1.8px;
+}
+
+.text-primary {
+    color: #579f88;
+}
+
+.media-hero p {
+    max-width: 740px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.95;
+}
+
+/* =========================
+   MEDIA SECTION
+========================= */
+
+.media-section {
+    padding: 70px 20px 80px;
+    background: #fff;
+}
+
+.media-container {
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+.media-heading {
+    max-width: 720px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.media-heading h2 {
+    margin-bottom: 12px;
+    color: #2b4051;
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -1px;
+}
+
+.media-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* =========================
+   KARTU MEDIA
+========================= */
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.media-card {
+    min-width: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: white;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.media-card:hover {
+    transform: translateY(-5px);
+    border-color: #cce7d9;
+    box-shadow: var(--shadow-hover);
+}
+
+/* Gambar preview */
+
+.media-image-wrap {
+    position: relative;
+    height: 245px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #cdeedb, #cfe6fa, #f8d7e5);
+}
+
+.media-image-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 45% 0 0;
+    pointer-events: none;
+    background: linear-gradient(transparent, rgba(19, 38, 60, 0.2));
+}
+
+.media-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.media-card:hover .media-image {
+    transform: scale(1.055);
+}
+
+.image-tag {
+    position: absolute;
+    z-index: 2;
+    bottom: 15px;
+    left: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #304253;
+    font-size: 10px;
+    font-weight: 800;
+    backdrop-filter: blur(8px);
+}
+
+/* Isi kartu */
+
+.media-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px;
+}
+
+.media-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 13px;
+    padding: 7px 11px;
+    border-radius: 20px;
+    background: var(--green-light);
+    color: #315b48;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+
+.media-card:nth-child(2) .media-category {
+    background: var(--pink-light);
+    color: #75475b;
+}
+
+.media-card:nth-child(3) .media-category {
+    background: var(--blue-light);
+    color: #355775;
+}
+
+.media-card:nth-child(4) .media-category {
+    background: var(--yellow-light);
+    color: #76602a;
+}
+
+.media-content h3 {
+    margin-bottom: 11px;
+    color: #304253;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.media-content p {
+    margin-bottom: 14px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.95;
+}
+
+/* Rumus */
+
+.media-formula {
+    width: 100%;
+    margin: 12px 0 19px;
+    padding: 17px 14px;
+    border: 1px solid #e0eee7;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f1f8f5, #f5f8ff);
+    color: #416c5d;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    text-align: center;
+}
+
+.media-card:nth-child(2) .media-formula {
+    background: linear-gradient(135deg, #fff3f8, #f4f8ff);
+    border-color: #f1dce7;
+}
+
+.media-card:nth-child(3) .media-formula {
+    background: linear-gradient(135deg, #eff6ff, #f5f1ff);
+    border-color: #dce7f8;
+}
+
+.media-card:nth-child(4) .media-formula {
+    background: linear-gradient(135deg, #fff9e6, #f0faf4);
+    border-color: #f0e5bd;
+}
+
+.media-formula small {
+    display: block;
+    margin-top: 7px;
+    color: var(--muted);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* Tombol */
+
+.media-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 3px;
+}
+
+.media-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 15px;
+    border: 1px solid #f0c7d8;
+    border-radius: 10px;
+    background: #fff0f6;
+    color: #8a4d69;
+    font-size: 11px;
+    font-weight: 800;
+    transition: 0.2s ease;
+}
+
+.media-button:hover {
+    background: var(--pink-light);
+    border-color: #e8a9c5;
+    transform: translateY(-2px);
+}
+
+.media-button.secondary {
+    border-color: #d2e9dd;
+    background: #eff9f3;
+    color: #39745f;
+}
+
+.media-button.secondary:hover {
+    background: #dff4e7;
+}
+
+/* =========================
+   INFORMASI DAN CTA
+========================= */
+
+.media-note {
+    margin-top: 30px;
+    padding: 22px;
+    border-left: 4px solid #e8afc6;
+    border-radius: 13px;
+    background: #fff7fa;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.95;
+}
+
+.media-note strong {
+    color: #75475b;
+}
+
+.media-cta {
+    position: relative;
+    overflow: hidden;
+    margin-top: 32px;
+    padding: 38px 25px;
+    border: 1px solid #e1ebe5;
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at 5% 0%, #d9f5e8, transparent 45%),
+        radial-gradient(circle at 95% 100%, #f9dce9, transparent 45%),
+        linear-gradient(120deg, #f0faf5, #fff8fb, #f2f7ff);
+    text-align: center;
+}
+
+.media-cta h3 {
+    margin-bottom: 10px;
+    color: #304253;
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 800;
+}
+
+.media-cta p {
+    max-width: 620px;
+    margin: 0 auto 22px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.button-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 20px;
+    border-radius: 11px;
+    background: #579f88;
+    color: white;
+    font-size: 12px;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(87, 159, 136, 0.2);
+    transition: 0.2s ease;
+}
+
+.button-primary:hover {
+    transform: translateY(-3px);
+    background: #438b74;
+    box-shadow: 0 12px 25px rgba(87, 159, 136, 0.28);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    padding: 42px 20px 18px;
+    background: #13263c;
+    color: #c5d5df;
+}
+
+.footer-container {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.footer-info {
+    max-width: 420px;
+}
+
+.footer-logo {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.footer-logo span {
+    color: var(--green);
+}
+
+.footer-info p {
+    color: #b5cbd7;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.footer-links {
+    display: flex;
+    align-content: flex-start;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+}
+
+.footer-links a {
+    color: #c5d5df;
+    font-size: 11px;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: var(--green);
+}
+
+.footer-bottom {
+    max-width: 1140px;
+    margin: 30px auto 0;
+    padding-top: 17px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: #9fb4c2;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1000px) {
+    .nav-inner {
+        padding: 14px 0;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .navlinks {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 10px 19px;
+    }
+}
+
+@media (max-width: 760px) {
+    .media-hero {
+        padding: 38px 20px 48px;
+    }
+
+    .media-hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .media-section {
+        padding: 48px 20px 55px;
+    }
+
+    .media-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .media-image-wrap {
+        height: 230px;
+    }
+
+    .media-content {
+        padding: 21px;
+    }
+
+    .media-cta {
+        padding: 30px 18px;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        gap: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: calc(100% - 28px);
+    }
+
+    .brand {
+        font-size: 21px;
+    }
+
+    .brand-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 21px;
+    }
+
+    .navlinks {
+        gap: 9px 15px;
+    }
+
+    .navlinks a {
+        font-size: 11px;
+    }
+
+    .media-hero h1 {
+        font-size: 32px;
+    }
+
+    .media-hero p {
+        font-size: 13px;
+    }
+
+    .media-image-wrap {
+        height: 200px;
+    }
+
+    .media-content h3 {
+        font-size: 18px;
+    }
+
+    .media-formula {
+        font-size: 22px;
+    }
+
+    .media-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .media-button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar">
+    <div class="container nav-inner">
+
+        <a class="brand" href="index.html">
+            <span class="brand-icon">Φ</span>
+            <span>PhyMath <strong>Lab</strong></span>
+        </a>
+
+        <div class="navlinks">
+            <a href="index.html">Beranda</a>
+            <a href="materi.html">Materi</a>
+            <a href="kalkulator.html">Kalkulator</a>
+            <a href="simulasi.html">Simulasi</a>
+            <a href="penerapan.html">Penerapan</a>
+            <a class="active" href="media.html">Media</a>
+            <a href="tentang.html">Tentang</a>
+        </div>
+
+    </div>
+</nav>
+
+<!-- =========================
+     HERO
+========================= -->
+
+<header class="media-hero">
+    <div class="media-hero-inner">
+
+        <div class="breadcrumb">
+            <a href="index.html">Beranda</a>
+            <span>/</span>
+            <span>Media Pembelajaran</span>
+        </div>
+
+        <span class="section-label">LEARN VISUALLY</span>
+
+        <h1>
+            Memahami Fisika Melalui
+            <span class="text-primary">Visualisasi</span>
+        </h1>
+
+        <p>
+            Jelajahi hubungan antara matematika dan fenomena nyata melalui
+            ilustrasi, penjelasan konsep, persamaan fisika, serta referensi
+            video pembelajaran. Mulai dari struktur Bumi hingga teknologi
+            energi terbarukan.
+        </p>
+
+    </div>
+</header>
+
+<!-- =========================
+     DAFTAR MEDIA
+========================= -->
+
+<main>
+<section class="media-section">
+    <div class="media-container">
+
+        <div class="media-heading">
+            <span class="section-label">MEDIA EXPLORATION</span>
+            <h2>Jelajahi Fisika dari Berbagai Sudut</h2>
+            <p>
+                Pelajari konsep dasarnya terlebih dahulu, kemudian lanjutkan
+                eksplorasi melalui simulasi interaktif di PhyMath Lab.
+            </p>
+        </div>
+
+        <div class="media-grid">
+
+            <!-- GEOFISIKA -->
+
+            <article class="media-card">
+                <div class="media-image-wrap">
+                    <img
+                        class="media-image"
+                        src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1000&q=85"
+                        alt="Pemandangan ruang angkasa sebagai ilustrasi eksplorasi geofisika"
+                        loading="lazy"
+                        onerror="this.onerror=null;this.src='https://placehold.co/1000x600/CDEEDB/315B48?text=Geofisika';">
+
+                    <span class="image-tag">🌍 Eksplorasi Bumi</span>
+                </div>
+
+                <div class="media-content">
+                    <span class="media-category">🌍 GEOFISIKA</span>
+
+                    <h3>Gelombang Seismik dan Struktur Bumi</h3>
+
+                    <p>
+                        Gelombang seismik merambat melalui lapisan Bumi dan
+                        membawa informasi mengenai kondisi bawah permukaan.
+                        Dengan menganalisis waktu tempuh gelombang, ilmuwan
+                        dapat memperkirakan kecepatan rambat dan karakteristik
+                        material yang dilalui gelombang.
+                    </p>
+
+                    <div class="media-formula">
+                        v = s / t
+                        <small>Kecepatan rata-rata = jarak tempuh / waktu tempuh</small>
+                    </div>
+
+                    <div class="media-actions">
+                        <a class="media-button"
+                           href="https://www.youtube.com/results?search_query=gelombang+seismik+struktur+bumi"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            ▶ Pelajari melalui Video
+                        </a>
+
+                        <a class="media-button secondary" href="simulasi.html">
+                            Eksplorasi Simulasi ↗
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- INSTRUMENTASI FISIKA -->
+
+            <article class="media-card">
+                <div class="media-image-wrap">
+                    <img
+    class="media-image"
+    src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=85"
+    alt="Papan sirkuit elektronik dan komponen perangkat instrumentasi fisika"
+    loading="lazy"
+    onerror="this.onerror=null;this.src='https://placehold.co/1000x600/F8D7E5/75475B?text=Sensor+dan+Instrumentasi';">
+                    <span class="image-tag">📡 Sensor & Pengukuran</span>
+                </div>
+
+                <div class="media-content">
+                    <span class="media-category">📡 FISIKA INSTRUMENTASI</span>
+
+                    <h3>Sensor dan Kalibrasi Pengukuran</h3>
+
+                    <p>
+                        Instrumentasi fisika mempelajari alat dan sistem
+                        untuk mengukur besaran fisika. Sensor dapat mengubah
+                        suhu, tekanan, cahaya, atau besaran lainnya menjadi
+                        sinyal yang bisa dibaca. Kalibrasi membantu mengetahui
+                        hubungan nilai masukan dan keluaran sensor agar
+                        pengukuran lebih dapat diandalkan.
+                    </p>
+
+                    <div class="media-formula">
+                        y = ax + b
+                        <small>Model linear: x adalah masukan, y adalah keluaran, sedangkan a dan b merupakan parameter kalibrasi.</small>
+                    </div>
+
+                    <div class="media-actions">
+                        <a class="media-button"
+                           href="https://www.youtube.com/results?search_query=kalibrasi+sensor+fisika+instrumentasi"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            ▶ Pelajari melalui Video
+                        </a>
+
+                        <a class="media-button secondary" href="simulasi.html">
+                            Eksplorasi Simulasi ↗
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- FISIKA MATERIAL -->
+
+            <article class="media-card">
+                <div class="media-image-wrap">
+                    <img
+    class="media-image"
+    src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1000&q=85"
+    alt="Peralatan laboratorium untuk eksperimen dan pengujian material"
+    loading="lazy"
+    onerror="this.onerror=null;this.src='https://placehold.co/1000x600/CFE6FA/355775?text=Laboratorium+Fisika+Material';">
+                    <span class="image-tag">🧪 Struktur & Sifat Bahan</span>
+                </div>
+
+                <div class="media-content">
+                    <span class="media-category">🧪 FISIKA MATERIAL</span>
+
+                    <h3>Struktur Mikro dan Sifat Fisis Material</h3>
+
+                    <p>
+                        Fisika material mempelajari hubungan antara struktur
+                        atomik atau mikro suatu bahan dengan sifat fisisnya.
+                        Susunan atom, struktur kristal, cacat material, dan
+                        komposisi bahan dapat memengaruhi sifat listrik,
+                        magnetik, termal, optik, serta mekaniknya. Pemahaman
+                        ini membantu menjelaskan mengapa setiap material
+                        memiliki karakteristik yang berbeda.
+                    </p>
+
+                    <div class="media-formula">
+                        ΔL = α L₀ ΔT
+                        <small>Contoh penerapan: perubahan panjang material dipengaruhi koefisien muai termal dan perubahan suhu.</small>
+                    </div>
+
+                    <div class="media-actions">
+                        <a class="media-button"
+                           href="https://www.youtube.com/results?search_query=struktur+atomik+mikro+sifat+fisis+fisika+material"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            ▶ Pelajari melalui Video
+                        </a>
+
+                        <a class="media-button secondary" href="simulasi.html">
+                            Eksplorasi Simulasi ↗
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ENERGI DAN LINGKUNGAN -->
+
+            <article class="media-card">
+                <div class="media-image-wrap">
+                    <img
+                        class="media-image"
+                        src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=85"
+                        alt="Panel surya untuk menghasilkan energi listrik dari matahari"
+                        loading="lazy"
+                        onerror="this.onerror=null;this.src='https://placehold.co/1000x600/FFE69B/76602A?text=Energi+Terbarukan';">
+
+                    <span class="image-tag">☀️ Energi Terbarukan</span>
+                </div>
+
+                <div class="media-content">
+                    <span class="media-category">☀️ ENERGI & LINGKUNGAN</span>
+
+                    <h3>Prinsip Kerja Panel Surya</h3>
+
+                    <p>
+                        Panel surya mengubah energi cahaya matahari menjadi
+                        energi listrik melalui efek fotovoltaik. Daya keluaran
+                        dipengaruhi oleh intensitas radiasi matahari, luas
+                        permukaan panel, dan efisiensi konversi energi.
+                        Prinsip matematika membantu memperkirakan kinerja
+                        sistem energi terbarukan.
+                    </p>
+
+                    <div class="media-formula">
+                        P = η I A
+                        <small>Perkiraan daya = efisiensi × intensitas radiasi × luas panel.</small>
+                    </div>
+
+                    <div class="media-actions">
+                        <a class="media-button"
+                           href="https://www.youtube.com/results?search_query=prinsip+kerja+panel+surya+fisika"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            ▶ Pelajari melalui Video
+                        </a>
+
+                        <a class="media-button secondary" href="simulasi.html">
+                            Eksplorasi Simulasi ↗
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- TIPS BELAJAR -->
+
+        <div class="media-note">
+            <strong>💡 Tips belajar:</strong>
+            Pahami penjelasan dan rumus pada setiap topik terlebih dahulu.
+            Tombol video akan membuka hasil pencarian YouTube yang relevan,
+            sehingga kamu dapat memilih penjelasan yang sesuai. Setelah itu,
+            buka halaman Simulasi untuk mengeksplorasi konsep secara interaktif.
+        </div>
+
+        <!-- CTA -->
+
+        <div class="media-cta">
+            <h3>Siap Mengeksplorasi Lebih Jauh?</h3>
+
+            <p>
+                Uji pemahamanmu dengan visualisasi dan pengaturan parameter
+                fisika melalui simulasi interaktif PhyMath Lab.
+            </p>
+
+            <a href="simulasi.html" class="button-primary">
+                Buka Simulasi →
+            </a>
+        </div>
+
+    </div>
+</section>
+</main>
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-info">
+            <a href="index.html" class="footer-logo">
+                <span>Φ</span> PhyMath Lab
+            </a>
+
+            <p>
+                Menjelajahi hubungan matematika, fisika, dan penerapannya
+                melalui media pembelajaran visual dan interaktif.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <a href="index.html">Beranda</a>
+            <a href="materi.html">Materi</a>
+            <a href="kalkulator.html">Kalkulator</a>
+            <a href="simulasi.html">Simulasi</a>
+            <a href="penerapan.html">Penerapan</a>
+            <a href="media.html">Media</a>
+            <a href="tentang.html">Tentang</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 PhyMath Lab — Belajar Fisika Matematika dengan Cara Berbeda.
+    </div>
+</footer>
+
+</body>
+</html>

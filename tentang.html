@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tentang | PhyMath Lab</title>
+    <meta name="description" content="Kenali PhyMath Lab, proyek media pembelajaran Fisika Matematika II untuk memahami hubungan matematika dan fisika.">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --about-ink: #263b4b;
+            --about-muted: #718391;
+            --about-green: #68b995;
+            --about-pink: #e99cbd;
+            --about-blue: #8bbce8;
+            --about-yellow: #f5d77e;
+            --about-paper: #f8fbf9;
+            --about-line: #e1ece6;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--about-paper);
+            color: var(--about-ink);
+            font-family: "Plus Jakarta Sans", Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .about-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--about-line);
+        }
+
+        .nav-inner {
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--about-ink);
+            font-weight: 800;
+            font-size: 18px;
+            white-space: nowrap;
+        }
+
+        .brand-icon {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            border-radius: 14px;
+            background: linear-gradient(
+                135deg,
+                #dff5e6,
+                #fce4ef,
+                #e2efff
+            );
+            color: #45886d;
+            font-size: 24px;
+        }
+
+        .brand strong {
+            color: var(--about-green);
+        }
+
+        .navlinks {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .navlinks a {
+            padding: 9px 11px;
+            border-radius: 9px;
+            color: #657887;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: 0.2s ease;
+        }
+
+        .navlinks a:hover,
+        .navlinks a.active {
+            background: #e2f4e8;
+            color: #36775f;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .about-hero {
+            padding: 68px 0 58px;
+            text-align: center;
+            background: linear-gradient(
+                120deg,
+                #e4f7e9,
+                #fce8f1 52%,
+                #e7f1ff
+            );
+            border-radius: 0 0 32px 32px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 9px 15px;
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid #ffffff;
+            border-radius: 50px;
+            color: #44846c;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+        }
+
+        .about-hero h1 {
+            margin: 22px 0 18px;
+            color: #304253;
+            font-size: clamp(32px, 5vw, 55px);
+            line-height: 1.18;
+            letter-spacing: -1.8px;
+        }
+
+        .about-hero h1 span {
+            color: #58a687;
+        }
+
+        .hero-description {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 10px;
+            color: #526b7b;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .hero-decoration {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 27px;
+        }
+
+        .hero-decoration span {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+        }
+
+        .dot-green { background: #68b995; }
+        .dot-pink { background: #e99cbd; }
+        .dot-blue { background: #8bbce8; }
+        .dot-yellow { background: #f5d77e; }
+
+        /* =========================
+           GENERAL SECTION
+        ========================= */
+
+        .about-section {
+            padding: 48px 0;
+        }
+
+        .section-label {
+            display: inline-block;
+            margin-bottom: 10px;
+            color: #559c7d;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .about-intro {
+            max-width: 850px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-intro h2,
+        .section-title {
+            margin: 0 0 18px;
+            color: #304253;
+            font-size: clamp(24px, 3vw, 32px);
+            letter-spacing: -0.7px;
+            line-height: 1.4;
+        }
+
+        .about-intro p {
+            margin: 12px 0;
+            color: #687a89;
+            font-size: 13px;
+            line-height: 1.95;
+        }
+
+        .section-heading {
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        .section-heading p {
+            max-width: 650px;
+            margin: 0 auto;
+            color: var(--about-muted);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* =========================
+           PROJECT BACKGROUND
+        ========================= */
+
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            padding: 35px;
+            border: 1px solid #e1eee7;
+            border-radius: 24px;
+            background: linear-gradient(
+                135deg,
+                #f0faf5,
+                #fff7fb,
+                #f1f7ff
+            );
+            box-shadow: 0 10px 30px rgba(39, 70, 56, 0.06);
+        }
+
+        .project-card::after {
+            content: "Φ";
+            position: absolute;
+            top: -35px;
+            right: 25px;
+            color: rgba(87, 159, 136, 0.08);
+            font-size: 150px;
+            font-weight: 800;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .project-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-card h2 {
+            max-width: 760px;
+            margin: 0 0 18px;
+            color: #263e4d;
+            font-size: clamp(24px, 3vw, 32px);
+            line-height: 1.4;
+            letter-spacing: -0.7px;
+        }
+
+        .project-card p {
+            max-width: 900px;
+            margin: 0 0 14px;
+            color: #687a89;
+            font-size: 13px;
+            line-height: 1.95;
+        }
+
+        .project-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .project-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 13px;
+            border: 1px solid #dcece3;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.8);
+            color: #39745f;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* =========================
+           FEATURE CARDS
+        ========================= */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 28px;
+        }
+
+        .about-card {
+            min-width: 0;
+            padding: 25px;
+            border: 1px solid #e4ebe8;
+            border-radius: 22px;
+            background: #ffffff;
+            box-shadow: 0 8px 24px rgba(48, 66, 83, 0.045);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 32px rgba(48, 66, 83, 0.09);
+        }
+
+        .about-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 55px;
+            height: 55px;
+            margin-bottom: 17px;
+            border-radius: 17px;
+            font-size: 27px;
+        }
+
+        .icon-green { background: #dff5e7; }
+        .icon-pink { background: #fce4ef; }
+        .icon-blue { background: #e2efff; }
+        .icon-yellow { background: #fff3c9; }
+
+        .card-number {
+            margin-bottom: 10px;
+            color: #a1b3bb;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .about-card h3 {
+            margin: 0 0 10px;
+            color: #304253;
+            font-size: 16px;
+        }
+
+        .about-card p {
+            margin: 0;
+            color: #687a89;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        /* =========================
+           PURPOSE BANNER
+        ========================= */
+
+        .about-banner {
+            position: relative;
+            overflow: hidden;
+            padding: 38px 28px;
+            border: 1px solid #ffffff;
+            border-radius: 26px;
+            background: linear-gradient(
+                120deg,
+                #e2f5e9,
+                #fce8f1,
+                #e7f1ff
+            );
+            text-align: center;
+        }
+
+        .banner-icon {
+            display: grid;
+            place-items: center;
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 18px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.8);
+            font-size: 28px;
+        }
+
+        .about-banner h2 {
+            margin: 0 0 12px;
+            color: #304253;
+            font-size: clamp(22px, 3vw, 30px);
+        }
+
+        .about-banner p {
+            max-width: 750px;
+            margin: 0 auto;
+            color: #526b7b;
+            font-size: 13px;
+            line-height: 1.95;
+        }
+
+        /* =========================
+           DEVELOPER PROFILE
+        ========================= */
+
+        .developer-heading {
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        .developer-heading h2 {
+            margin: 0 0 12px;
+            color: #304253;
+            font-size: clamp(25px, 3vw, 33px);
+            letter-spacing: -0.7px;
+        }
+
+        .developer-heading p {
+            max-width: 650px;
+            margin: 0 auto;
+            color: var(--about-muted);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .developer-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 25px;
+            padding: 30px;
+            border: 1px solid #e4ece7;
+            border-radius: 24px;
+            background: #ffffff;
+            box-shadow: 0 10px 30px rgba(39, 70, 56, 0.06);
+        }
+
+        .developer-avatar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 90px;
+            height: 90px;
+            flex-shrink: 0;
+            border: 1px solid #e2eee7;
+            border-radius: 25px;
+            background: linear-gradient(
+                135deg,
+                #c8f5e6,
+                #dceaff,
+                #f8d7e5
+            );
+            color: #39745f;
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .developer-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .developer-info h3 {
+            margin: 0 0 5px;
+            color: #304253;
+            font-size: 21px;
+            line-height: 1.5;
+        }
+
+        .developer-role {
+            margin: 0 0 13px;
+            color: #579f88;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .developer-description {
+            margin: 0;
+            color: #687a89;
+            font-size: 13px;
+            line-height: 1.95;
+        }
+
+        .developer-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .developer-tags span {
+            padding: 7px 11px;
+            border: 1px solid #e0eee6;
+            border-radius: 20px;
+            background: #eff9f3;
+            color: #39745f;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        /* =========================
+           NAVIGATION BUTTONS
+        ========================= */
+
+        .about-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .about-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 19px;
+            border: 1px solid var(--about-line);
+            border-radius: 12px;
+            background: #ffffff;
+            color: #526b7b;
+            font-size: 12px;
+            font-weight: 800;
+            transition: 0.2s;
+        }
+
+        .about-links a:hover {
+            transform: translateY(-3px);
+            border-color: #a8d9c0;
+            background: #eaf7ef;
+            color: #36775f;
+        }
+
+        .about-links a.primary-link {
+            border-color: #5ba985;
+            background: #5ba985;
+            color: #ffffff;
+        }
+
+        .about-links a.primary-link:hover {
+            background: #478f70;
+            color: #ffffff;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .site-footer {
+            margin-top: 25px;
+            padding: 30px 0 20px;
+            border-top: 1px solid var(--about-line);
+            background: #ffffff;
+            color: var(--about-muted);
+            font-size: 11px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--about-ink);
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .footer-brand strong {
+            color: var(--about-green);
+        }
+
+        .footer-description {
+            max-width: 480px;
+            margin: 0;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+            margin: 5px 0 8px;
+        }
+
+        .footer-links a {
+            color: var(--about-muted);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .footer-links a:hover {
+            color: #45886d;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+            width: 100%;
+            padding-top: 16px;
+            border-top: 1px solid var(--about-line);
+            line-height: 1.8;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 900px) {
+            .nav-inner {
+                padding: 12px 0;
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .navlinks {
+                width: 100%;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                padding-bottom: 4px;
+                scrollbar-width: thin;
+            }
+
+            .navlinks a {
+                white-space: nowrap;
+            }
+
+            .about-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: calc(100% - 24px);
+            }
+
+            .about-hero {
+                padding: 44px 0 38px;
+                border-radius: 0 0 23px 23px;
+            }
+
+            .about-hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .hero-description {
+                font-size: 12px;
+            }
+
+            .about-section {
+                padding: 35px 0;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .about-card {
+                padding: 22px;
+            }
+
+            .project-card {
+                padding: 24px;
+            }
+
+            .project-card::after {
+                top: -15px;
+                right: 10px;
+                font-size: 100px;
+            }
+
+            .project-meta {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .about-banner {
+                padding: 28px 20px;
+            }
+
+            .developer-card {
+                flex-direction: column;
+                padding: 24px;
+            }
+
+            .developer-avatar {
+                width: 72px;
+                height: 72px;
+                border-radius: 21px;
+                font-size: 24px;
+            }
+
+            .about-links {
+                flex-direction: column;
+            }
+
+            .about-links a {
+                width: 100%;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <nav class="about-navbar">
+        <div class="container nav-inner">
+
+            <a class="brand" href="index.html">
+                <span class="brand-icon">Φ</span>
+                <span>PhyMath <strong>Lab</strong></span>
+            </a>
+
+            <div class="navlinks">
+                <a href="index.html">Beranda</a>
+                <a href="materi.html">Materi</a>
+                <a href="kalkulator.html">Kalkulator</a>
+                <a href="simulasi.html">Simulasi</a>
+                <a href="penerapan.html">Penerapan</a>
+                <a href="media.html">Media</a>
+                <a class="active" href="tentang.html" aria-current="page">Tentang</a>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- =========================
+         HERO
+    ========================= -->
+
+    <header class="about-hero">
+        <div class="container">
+
+            <span class="hero-label">✦ KENALI PHY MATH LAB</span>
+
+            <h1>
+                Belajar Matematika,<br>
+                <span>Memahami Dunia Fisika</span>
+            </h1>
+
+            <p class="hero-description">
+                PhyMath Lab adalah ruang belajar digital untuk mengeksplorasi
+                hubungan antara matematika dan fisika melalui materi,
+                kalkulator ilmiah, simulasi interaktif, media pembelajaran,
+                dan penerapan dalam kehidupan nyata.
+            </p>
+
+            <div class="hero-decoration" aria-hidden="true">
+                <span class="dot-green"></span>
+                <span class="dot-pink"></span>
+                <span class="dot-blue"></span>
+                <span class="dot-yellow"></span>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- =========================
+             TENTANG PHY MATH LAB
+        ========================= -->
+
+        <section class="about-section">
+            <div class="about-intro">
+
+                <span class="section-label">TENTANG PLATFORM</span>
+                <h2>Apa Itu PhyMath Lab?</h2>
+
+                <p>
+                    Matematika merupakan salah satu fondasi penting dalam
+                    memahami berbagai fenomena fisika. Melalui persamaan,
+                    grafik, dan pemodelan matematis, fenomena yang terjadi
+                    di sekitar kita dapat dipelajari secara lebih terstruktur.
+                </p>
+
+                <p>
+                    PhyMath Lab dikembangkan sebagai media pembelajaran yang
+                    menghubungkan konsep matematika dengan fenomena fisika.
+                    Pengguna tidak hanya membaca teori, tetapi juga dapat
+                    mencoba perhitungan, mengamati perubahan visual, dan
+                    mengeksplorasi penerapan konsep secara interaktif.
+                </p>
+
+                <p>
+                    Dengan pendekatan yang visual dan kontekstual, PhyMath Lab
+                    diharapkan dapat membantu proses belajar menjadi lebih
+                    menarik serta memudahkan pengguna menghubungkan teori
+                    dengan penerapannya.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- =========================
+             LATAR BELAKANG PROYEK
+        ========================= -->
+
+        <section class="about-section" id="latar-belakang-proyek">
+            <div class="project-card">
+
+                <div class="project-content">
+                    <span class="section-label">LATAR BELAKANG PROYEK</span>
+
+                    <h2>PhyMath Lab sebagai Proyek Fisika Matematika II</h2>
+
+                    <p>
+                        PhyMath Lab merupakan website media pembelajaran yang
+                        dikembangkan sebagai bagian dari pemenuhan proyek
+                        mata kuliah Fisika Matematika II. Proyek ini dirancang
+                        untuk menghubungkan konsep matematika yang dipelajari
+                        dalam perkuliahan dengan penggunaannya dalam memahami
+                        berbagai fenomena fisika.
+                    </p>
+
+                    <p>
+                        Melalui website ini, konsep matematika disajikan dalam
+                        bentuk materi pembelajaran, kalkulator, simulasi
+                        interaktif, penjelasan penerapan di dunia nyata, dan
+                        media visual. Pengguna dapat mengeksplorasi bagaimana
+                        persamaan matematika digunakan untuk memodelkan,
+                        menganalisis, dan memahami suatu fenomena.
+                    </p>
+
+                    <p>
+                        Pembahasan dalam PhyMath Lab juga dikaitkan dengan
+                        beberapa bidang fisika, seperti geofisika,
+                        instrumentasi fisika, fisika material, serta energi
+                        dan lingkungan. Dengan demikian, website ini tidak
+                        hanya berfungsi sebagai media penyampaian teori,
+                        tetapi juga sebagai sarana eksplorasi penerapan
+                        Fisika Matematika.
+                    </p>
+
+                    <div class="project-meta">
+                        <span>📘 Mata Kuliah: Fisika Matematika II</span>
+                        <span>💻 Bentuk Proyek: Website Edukasi</span>
+                        <span>🔬 Fokus: Matematika dan Penerapan Fisika</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========================
+             FITUR PLATFORM
+        ========================= -->
+
+        <section class="about-section">
+            <div class="section-heading">
+
+                <span class="section-label">FITUR PLATFORM</span>
+                <h2 class="section-title">Apa yang Bisa Kamu Lakukan?</h2>
+
+                <p>
+                    Jelajahi berbagai fitur yang dirancang untuk mendukung
+                    pembelajaran matematika dan fisika secara mandiri.
+                </p>
+
+            </div>
+
+            <div class="about-grid">
+
+                <article class="about-card">
+                    <div class="about-icon icon-green">📚</div>
+                    <div class="card-number">01 / LEARN</div>
+
+                    <h3>Belajar Materi</h3>
+
+                    <p>
+                        Pelajari berbagai konsep matematika yang digunakan
+                        dalam fisika, mulai dari fungsi, kalkulus, matriks,
+                        analisis vektor, hingga persamaan diferensial dan
+                        fungsi analitik.
+                    </p>
+                </article>
+
+                <article class="about-card">
+                    <div class="about-icon icon-pink">🧮</div>
+                    <div class="card-number">02 / CALCULATE</div>
+
+                    <h3>Kalkulator Ilmiah</h3>
+
+                    <p>
+                        Lakukan perhitungan matematika menggunakan berbagai
+                        operasi dan fungsi untuk membantu mengeksplorasi
+                        hubungan antarbesaran secara lebih praktis.
+                    </p>
+                </article>
+
+                <article class="about-card">
+                    <div class="about-icon icon-blue">🪐</div>
+                    <div class="card-number">03 / SIMULATE</div>
+
+                    <h3>Simulasi Interaktif</h3>
+
+                    <p>
+                        Ubah parameter dan amati respons model geofisika,
+                        instrumentasi, serta fisika material melalui
+                        visualisasi dan hasil perhitungan secara langsung.
+                    </p>
+                </article>
+
+                <article class="about-card">
+                    <div class="about-icon icon-yellow">🌍</div>
+                    <div class="card-number">04 / APPLY</div>
+
+                    <h3>Penerapan Nyata</h3>
+
+                    <p>
+                        Kenali penggunaan matematika dalam kehidupan sehari-hari,
+                        geofisika, instrumentasi fisika, fisika material,
+                        energi, dan fenomena lingkungan.
+                    </p>
+                </article>
+
+                <article class="about-card">
+                    <div class="about-icon icon-blue">🎬</div>
+                    <div class="card-number">05 / MEDIA</div>
+
+                    <h3>Media Pembelajaran</h3>
+
+                    <p>
+                        Manfaatkan media pembelajaran untuk membantu memahami
+                        konsep melalui pendekatan yang lebih visual,
+                        kontekstual, dan mudah diikuti.
+                    </p>
+                </article>
+
+                <article class="about-card">
+                    <div class="about-icon icon-pink">💡</div>
+                    <div class="card-number">06 / EXPLORE</div>
+
+                    <h3>Eksplorasi Mandiri</h3>
+
+                    <p>
+                        Gunakan PhyMath Lab untuk mengulang materi, mencoba
+                        perhitungan, mengamati pola, dan mengeksplorasi konsep
+                        sesuai kebutuhan belajar.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- =========================
+             TUJUAN WEBSITE
+        ========================= -->
+
+        <section class="about-section">
+            <div class="about-banner">
+
+                <div class="banner-icon">🔎</div>
+
+                <h2>Belajar Konsep, Eksplorasi Penerapan</h2>
+
+                <p>
+                    Tujuan PhyMath Lab adalah membantu menjembatani teori
+                    matematika dengan pemahaman fisika. Dengan memadukan
+                    penjelasan, perhitungan, visualisasi, dan simulasi,
+                    proses belajar diharapkan menjadi lebih menarik,
+                    kontekstual, dan mudah dieksplorasi. Website ini juga
+                    menjadi sarana untuk menerapkan materi Fisika Matematika II
+                    ke dalam sebuah media pembelajaran digital.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- =========================
+             PENGEMBANG WEBSITE
+        ========================= -->
+
+        <section class="about-section" id="pengembang">
+
+            <div class="developer-heading">
+                <span class="section-label">THE DEVELOPER</span>
+
+                <h2>Pengembang Website</h2>
+
+                <p>
+                    PhyMath Lab dikembangkan sebagai proyek pembelajaran
+                    untuk mengeksplorasi hubungan antara matematika,
+                    fisika, dan teknologi digital.
+                </p>
+            </div>
+
+            <article class="developer-card">
+
+                <div class="developer-avatar" aria-label="Inisial KS">
+                    KS
+                </div>
+
+                <div class="developer-info">
+                    <h3>Kayla Mutiara Syakirah</h3>
+
+                    <p class="developer-role">
+                        Mahasiswa Program Studi Fisika
+                    </p>
+
+                    <p class="developer-description">
+                        Pengembang PhyMath Lab yang merancang dan membangun
+                        media pembelajaran berbasis website sebagai bagian
+                        dari proyek mata kuliah Fisika Matematika II.
+                        Website ini dikembangkan untuk menyajikan konsep
+                        matematika dalam fisika melalui materi, perhitungan,
+                        simulasi, visualisasi, dan contoh penerapan dalam
+                        kehidupan nyata.
+                    </p>
+
+                    <div class="developer-tags">
+                        <span>Fisika Matematika II</span>
+                        <span>Web Development</span>
+                        <span>Media Pembelajaran</span>
+                        <span>Fisika</span>
+                    </div>
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- =========================
+             MULAI BELAJAR
+        ========================= -->
+
+        <section class="about-section">
+            <div class="about-intro">
+
+                <span class="section-label">MULAI BELAJAR</span>
+                <h2>Mulai Eksplorasimu</h2>
+
+                <p>
+                    Pilih bagian yang ingin kamu pelajari dan mulai
+                    bereksperimen dengan konsep matematika dalam fisika.
+                    Setiap fitur menawarkan cara berbeda untuk memahami
+                    hubungan antara teori dan fenomena nyata.
+                </p>
+
+                <div class="about-links">
+
+                    <a class="primary-link" href="materi.html">
+                        📚 Pelajari Materi
+                    </a>
+
+                    <a href="kalkulator.html">
+                        🧮 Coba Kalkulator
+                    </a>
+
+                    <a href="simulasi.html">
+                        🪐 Buka Simulasi
+                    </a>
+
+                    <a href="penerapan.html">
+                        🌍 Lihat Penerapan
+                    </a>
+
+                    <a href="media.html">
+                        🎬 Buka Media
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+
+            <a href="index.html" class="footer-brand">
+                <span class="brand-icon">Φ</span>
+                <span>PhyMath <strong>Lab</strong></span>
+            </a>
+
+            <p class="footer-description">
+                Ruang eksplorasi matematika fisika untuk belajar,
+                menghitung, menyimulasikan, dan memahami dunia nyata.
+            </p>
+
+            <div class="footer-links">
+                <a href="index.html">Beranda</a>
+                <a href="materi.html">Materi</a>
+                <a href="kalkulator.html">Kalkulator</a>
+                <a href="simulasi.html">Simulasi</a>
+                <a href="penerapan.html">Penerapan</a>
+                <a href="media.html">Media</a>
+                <a href="tentang.html">Tentang</a>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 PhyMath Lab</span>
+                <span>Explore Mathematics. Understand Physics.</span>
+            </div>
+
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -5,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Materi | PhyMath Lab</title>
-    <meta name="description" content="Pelajari konsep matematika fisika melalui PhyMath Lab dan lanjutkan pembelajaran di PhyMath Learn.">
+    <meta name="description" content="Jelajahi materi Fisika Matematika dan pelajari setiap topik secara langsung melalui PhyMath Learn.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,7 +59,7 @@
         }
 
         .topic-heading {
-            margin-bottom: 28px;
+            margin-bottom: 30px;
         }
 
         .topic-heading h2 {
@@ -76,7 +77,7 @@
         .topic-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 20px;
+            gap: 22px;
         }
 
         .topic-card {
@@ -84,6 +85,7 @@
             display: flex;
             flex-direction: column;
             align-items: flex-start;
+            min-width: 0;
             padding: 26px;
             border: 1px solid var(--border);
             border-radius: 20px;
@@ -113,16 +115,24 @@
             box-shadow: var(--shadow);
         }
 
+        .topic-number {
+            margin-bottom: 12px;
+            color: #789889;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
         .topic-icon {
-            width: 48px;
-            height: 48px;
+            width: 50px;
+            height: 50px;
             display: grid;
             place-items: center;
-            margin-bottom: 18px;
-            border-radius: 14px;
+            margin-bottom: 17px;
+            border-radius: 15px;
             background: #E6F6ED;
             color: #397D60;
-            font-size: 23px;
+            font-size: 24px;
             font-weight: 700;
         }
 
@@ -148,7 +158,7 @@
         }
 
         .topic-card p {
-            margin-bottom: 18px;
+            margin-bottom: 20px;
             color: var(--text-soft);
             font-size: 12px;
             line-height: 1.9;
@@ -157,7 +167,7 @@
         .topic-formula {
             width: 100%;
             margin-top: auto;
-            margin-bottom: 16px;
+            margin-bottom: 17px;
             padding: 13px 15px;
             border-radius: 12px;
             background: #F5F8FC;
@@ -165,6 +175,7 @@
             font-size: 14px;
             font-weight: 700;
             overflow-wrap: anywhere;
+            text-align: center;
         }
 
         .learn-button {
@@ -173,8 +184,8 @@
             justify-content: center;
             gap: 8px;
             width: 100%;
-            min-height: 43px;
-            padding: 11px 15px;
+            min-height: 45px;
+            padding: 12px 15px;
             border: 1px solid #BFE4D3;
             border-radius: 12px;
             background: #EAF7EF;
@@ -231,6 +242,7 @@
 
             .topic-grid {
                 grid-template-columns: 1fr;
+                gap: 18px;
             }
 
             .topic-section {
@@ -246,7 +258,6 @@
 
 <body>
 
-    <!-- NAVIGASI UTAMA -->
     <header class="navbar">
         <div class="nav-container">
             <a href="index.html" class="logo">
@@ -267,11 +278,8 @@
     </header>
 
     <main>
-
-        <!-- HERO -->
         <section class="page-hero">
             <div class="page-container">
-
                 <div class="breadcrumb">
                     <a href="index.html">Beranda</a>
                     <span>/</span>
@@ -280,233 +288,170 @@
 
                 <span class="section-label">PUSAT PEMBELAJARAN</span>
 
-                <h1>Materi Matematika Fisika</h1>
+                <h1>Materi Fisika Matematika</h1>
 
                 <p>
-                    Pelajari bahasa matematika yang digunakan untuk menjelaskan
-                    fenomena fisika. Mulai dari fungsi hingga persamaan
-                    diferensial dan analisis vektor. Eksplorasi konsep
-                    di PhyMath Lab, kemudian lanjutkan pembelajaran melalui
+                    Pelajari konsep matematika yang digunakan untuk memahami
+                    berbagai fenomena fisika. Pilih topik yang ingin kamu
+                    pelajari dan langsung buka halaman materi lengkap di
                     PhyMath Learn.
                 </p>
-
             </div>
         </section>
 
-        <!-- DAFTAR MATERI -->
         <section class="topic-section">
             <div class="page-container">
 
                 <div class="topic-heading">
-                    <h2>Jelajahi Topik Pembelajaran</h2>
+                    <h2>Jelajahi Materi Pembelajaran</h2>
                     <p>
-                        Pilih materi yang ingin kamu pelajari. Tekan tombol
-                        di setiap kartu untuk membuka pembahasan lebih lanjut
-                        di PhyMath Learn.
+                        Klik tombol Pelajari untuk membuka halaman materi
+                        yang sesuai di PhyMath Learn.
                     </p>
                 </div>
 
                 <div class="topic-grid">
 
-                    <!-- 1. FUNGSI DAN GRAFIK -->
                     <article class="topic-card">
-                        <div class="topic-icon">ƒ</div>
-
-                        <h3>1. Fungsi dan Grafik</h3>
-
-                        <p>
-                            Memahami hubungan antarvariabel, bentuk fungsi,
-                            domain, range, serta cara membaca grafik dalam
-                            permasalahan fisika.
-                        </p>
-
-                        <div class="topic-formula">y = f(x)</div>
-
-                        <a
-                            class="learn-button"
-                            href="https://kaylasykrh.github.io/phymath-learn/materi.html#fungsi-dan-grafik"
-                            target="_blank"
-                            rel="noopener noreferrer">
-                            Pelajari di PhyMath Learn ↗
-                        </a>
-                    </article>
-
-                    <!-- 2. KALKULUS DIFERENSIAL -->
-                    <article class="topic-card">
-                        <div class="topic-icon">d</div>
-
-                        <h3>2. Kalkulus Diferensial</h3>
-
-                        <p>
-                            Mempelajari turunan sebagai laju perubahan.
-                            Konsep ini digunakan untuk menganalisis kecepatan,
-                            percepatan, dan perubahan besaran fisika.
-                        </p>
-
-                        <div class="topic-formula">v = dx/dt</div>
-
-                        <a
-                            class="learn-button"
-                            href="https://kaylasykrh.github.io/phymath-learn/materi.html#kalkulus-diferensial"
-                            target="_blank"
-                            rel="noopener noreferrer">
-                            Pelajari di PhyMath Learn ↗
-                        </a>
-                    </article>
-
-                    <!-- 3. KALKULUS INTEGRAL -->
-                    <article class="topic-card">
-                        <div class="topic-icon">∫</div>
-
-                        <h3>3. Kalkulus Integral</h3>
-
-                        <p>
-                            Memahami integral sebagai akumulasi besaran.
-                            Dalam mekanika, integral dapat digunakan untuk
-                            menghubungkan gaya dengan usaha.
-                        </p>
-
-                        <div class="topic-formula">W = ∫ F(x) dx</div>
-
-                        <a
-                            class="learn-button"
-                            href="https://kaylasykrh.github.io/phymath-learn/materi.html#kalkulus-integral"
-                            target="_blank"
-                            rel="noopener noreferrer">
-                            Pelajari di PhyMath Learn ↗
-                        </a>
-                    </article>
-
-                    <!-- 4. ANALISIS VEKTOR -->
-                    <article class="topic-card">
-                        <div class="topic-icon">∇</div>
-
-                        <h3>4. Analisis Vektor</h3>
-
-                        <p>
-                            Mengenal gradien, divergensi, dan curl untuk
-                            menggambarkan perubahan medan skalar maupun
-                            medan vektor.
-                        </p>
-
-                        <div class="topic-formula">∇f · ∇ × F</div>
-
-                        <a
-                            class="learn-button"
-                            href="https://kaylasykrh.github.io/phymath-learn/materi.html#analisis-vektor"
-                            target="_blank"
-                            rel="noopener noreferrer">
-                            Pelajari di PhyMath Learn ↗
-                        </a>
-                    </article>
-
-                    <!-- 5. PERSAMAAN DIFERENSIAL -->
-                    <article class="topic-card">
-                        <div class="topic-icon">∂</div>
-
-                        <h3>5. Persamaan Diferensial</h3>
-
-                        <p>
-                            Mempelajari persamaan yang melibatkan turunan.
-                            Banyak digunakan untuk memodelkan osilasi,
-                            perpindahan panas, dan gelombang.
-                        </p>
-
-                        <div class="topic-formula">d²x/dt² + ω²x = 0</div>
-
-                        <a
-                            class="learn-button"
-                            href="https://kaylasykrh.github.io/phymath-learn/materi.html#persamaan-diferensial"
-                            target="_blank"
-                            rel="noopener noreferrer">
-                            Pelajari di PhyMath Learn ↗
-                        </a>
-                    </article>
-
-                    <!-- 6. BILANGAN KOMPLEKS -->
-                    <article class="topic-card">
+                        <span class="topic-number">MATERI 01</span>
                         <div class="topic-icon">ℂ</div>
-
-                        <h3>6. Bilangan Kompleks</h3>
-
+                        <h3>Bilangan Kompleks</h3>
                         <p>
-                            Memahami bilangan imajiner dan kompleks yang
-                            berguna dalam analisis gelombang, rangkaian AC,
-                            serta metode matematika fisika.
+                            Pelajari bentuk bilangan kompleks, operasi,
+                            modulus, argumen, bentuk polar, dan Teorema
+                            De Moivre.
                         </p>
-
                         <div class="topic-formula">z = a + bi</div>
-
-                        <a
-                            class="learn-button"
-                            href="https://kaylasykrh.github.io/phymath-learn/materi.html#bilangan-kompleks"
-                            target="_blank"
-                            rel="noopener noreferrer">
-                            Pelajari di PhyMath Learn ↗
+                        <a class="learn-button"
+                           href="https://kaylasykrh.github.io/phymath-learn/kompleks.html"
+                           target="_blank" rel="noopener noreferrer">
+                            Pelajari Materi ↗
                         </a>
                     </article>
 
-                    <!-- 7. PERSAMAAN DIFERENSIAL PARSIAL -->
                     <article class="topic-card">
-                        <div class="topic-icon">∇²</div>
-
-                        <h3>7. Persamaan Diferensial Parsial</h3>
-
-                        <p>
-                            Mengenal persamaan yang melibatkan turunan
-                            terhadap beberapa variabel, seperti persamaan
-                            panas, gelombang, dan Laplace.
-                        </p>
-
-                        <div class="topic-formula">∂²u/∂t² = c²∇²u</div>
-
-                        <a
-                            class="learn-button"
-                            href="https://kaylasykrh.github.io/phymath-learn/materi.html#persamaan-diferensial-parsial"
-                            target="_blank"
-                            rel="noopener noreferrer">
-                            Pelajari di PhyMath Learn ↗
-                        </a>
-                    </article>
-
-                    <!-- 8. MATRIKS -->
-                    <article class="topic-card">
+                        <span class="topic-number">MATERI 02</span>
                         <div class="topic-icon">Σ</div>
-
-                        <h3>8. Matriks dan Sistem Persamaan</h3>
-
+                        <h3>Barisan dan Deret</h3>
                         <p>
-                            Menggunakan matriks dan sistem persamaan linear
-                            untuk menyelesaikan persoalan banyak variabel,
-                            pemodelan, dan komputasi ilmiah.
+                            Pelajari pola barisan, deret bilangan kompleks,
+                            konvergensi, divergensi, dan penjumlahan deret.
                         </p>
+                        <div class="topic-formula">∑ aₙ</div>
+                        <a class="learn-button"
+                           href="https://kaylasykrh.github.io/phymath-learn/barisan-deret.html"
+                           target="_blank" rel="noopener noreferrer">
+                            Pelajari Materi ↗
+                        </a>
+                    </article>
 
-                        <div class="topic-formula">Ax = b</div>
+                    
+<article class="topic-card">
+    <span class="topic-number">MATERI 03</span>
 
-                        <a
-                            class="learn-button"
-                            href="https://kaylasykrh.github.io/phymath-learn/materi.html#matriks-dan-sistem-persamaan"
-                            target="_blank"
-                            rel="noopener noreferrer">
-                            Pelajari di PhyMath Learn ↗
+    <div class="topic-icon">ƒ′</div>
+
+    <h3>Fungsi Analitik</h3>
+
+    <p>
+        Pelajari fungsi kompleks, turunan kompleks,
+        persamaan Cauchy–Riemann, fungsi analitik,
+        dan fungsi harmonik.
+    </p>
+
+    <div class="topic-formula">
+        ∂u/∂x = ∂v/∂y
+    </div>
+
+    <a class="learn-button"
+       href="https://kaylasykrh.github.io/phymath-learn/turunan.html"
+       target="_blank"
+       rel="noopener noreferrer">
+        Pelajari Materi ↗
+    </a>
+</article>
+
+
+                    <article class="topic-card">
+                        <span class="topic-number">MATERI 04</span>
+                        <div class="topic-icon">∮</div>
+                        <h3>Integral Cauchy</h3>
+                        <p>
+                            Pelajari integral kontur, Teorema Integral Cauchy,
+                            Rumus Integral Cauchy, dan penerapannya.
+                        </p>
+                        <div class="topic-formula">∮ f(z) dz</div>
+                        <a class="learn-button"
+                           href="https://kaylasykrh.github.io/phymath-learn/integral-cauchy.html"
+                           target="_blank" rel="noopener noreferrer">
+                            Pelajari Materi ↗
+                        </a>
+                    </article>
+
+                    <article class="topic-card">
+                        <span class="topic-number">MATERI 05</span>
+                        <div class="topic-icon">∫</div>
+                        <h3>Integrasi</h3>
+                        <p>
+                            Pelajari integrasi fungsi kompleks, integral garis,
+                            parameterisasi lintasan, dan cara menyelesaikan
+                            integral kompleks.
+                        </p>
+                        <div class="topic-formula">∫ f(z) dz</div>
+                        <a class="learn-button"
+                           href="https://kaylasykrh.github.io/phymath-learn/integral-kompleks.html"
+                           target="_blank" rel="noopener noreferrer">
+                            Pelajari Materi ↗
+                        </a>
+                    </article>
+
+                    <article class="topic-card">
+                        <span class="topic-number">MATERI 06</span>
+                        <div class="topic-icon">∂</div>
+                        <h3>Persamaan Diferensial</h3>
+                        <p>
+                            Pelajari orde persamaan diferensial, metode
+                            penyelesaian, dan penerapannya dalam pemodelan
+                            fenomena fisika.
+                        </p>
+                        <div class="topic-formula">dy/dx = f(x, y)</div>
+                        <a class="learn-button"
+                           href="https://kaylasykrh.github.io/phymath-learn/persamaan-diferensial.html"
+                           target="_blank" rel="noopener noreferrer">
+                            Pelajari Materi ↗
+                        </a>
+                    </article>
+
+                    <article class="topic-card">
+                        <span class="topic-number">MATERI 07</span>
+                        <div class="topic-icon">Res</div>
+                        <h3>Teorema Residu</h3>
+                        <p>
+                            Pelajari residu fungsi kompleks, titik singular,
+                            cara menentukan residu, dan penerapannya pada
+                            integral kontur.
+                        </p>
+                        <div class="topic-formula">
+                            ∮ f(z) dz = 2πi ∑ Res(f)
+                        </div>
+                        <a class="learn-button"
+                           href="https://kaylasykrh.github.io/phymath-learn/teorema-residu.html"
+                           target="_blank" rel="noopener noreferrer">
+                            Pelajari Materi ↗
                         </a>
                     </article>
 
                 </div>
 
-                <!-- INFORMASI PEMBELAJARAN -->
                 <div class="learning-note">
                     <h3>📚 Belajar Lebih Lanjut di PhyMath Learn</h3>
-
                     <p>
-                        PhyMath Lab menjadi ruang eksplorasi konsep, perhitungan,
-                        dan visualisasi matematika fisika. Untuk mempelajari
-                        materi lebih lanjut, memahami penurunan rumus, dan
-                        melihat contoh soal, buka website pendamping
-                        <a
-                            href="https://kaylasykrh.github.io/phymath-learn/"
-                            target="_blank"
-                            rel="noopener noreferrer">
+                        PhyMath Lab membantu kamu mengeksplorasi matematika
+                        fisika melalui perhitungan, simulasi, dan penerapan.
+                        Untuk membaca materi lengkap dan mengerjakan contoh
+                        soal, kunjungi
+                        <a href="https://kaylasykrh.github.io/phymath-learn/"
+                           target="_blank" rel="noopener noreferrer">
                             PhyMath Learn ↗
                         </a>.
                     </p>
@@ -514,10 +459,8 @@
 
             </div>
         </section>
-
     </main>
 
-    <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-container">
 

@@ -1796,3 +1796,16 @@ tr:nth-child(even) td {
     color: #3D806B;
     text-decoration: underline;
 }
+.team-description a,
+.developer-description a {
+    color: #579F88;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.team-description a:hover,
+.developer-description a:hover {
+    color: #3D806B;
+    text-decoration: underline;
+}

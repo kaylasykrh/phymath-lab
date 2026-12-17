@@ -1796,23 +1796,27 @@ tr:nth-child(even) td {
     color: #3D806B;
     text-decoration: underline;
 }
-/* NIM dan Instagram semua anggota mengikuti Kayla */
+/* Menyamakan font NIM dan Instagram semua anggota */
 .developer-description,
 .team-description {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 28px;
+    font-size: 16px;
     font-weight: 400;
     line-height: 1.9;
     color: #718096;
 }
 
+/* Warna angka NIM dan username Instagram */
 .developer-description a,
-.team-description a {
+.team-description a,
+.developer-description .highlight,
+.team-description .highlight {
     color: #579F88;
     font-weight: 500;
     text-decoration: none;
 }
 
+/* Efek saat username Instagram diarahkan atau ditekan */
 .developer-description a:hover,
 .team-description a:hover {
     color: #3D806B;

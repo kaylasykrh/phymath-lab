@@ -1796,3 +1796,25 @@ tr:nth-child(even) td {
     color: #3D806B;
     text-decoration: underline;
 }
+/* NIM dan Instagram semua anggota mengikuti Kayla */
+.developer-description,
+.team-description {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.9;
+    color: #718096;
+}
+
+.developer-description a,
+.team-description a {
+    color: #579F88;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.developer-description a:hover,
+.team-description a:hover {
+    color: #3D806B;
+    text-decoration: underline;
+}

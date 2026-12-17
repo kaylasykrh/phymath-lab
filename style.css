@@ -1822,3 +1822,21 @@ tr:nth-child(even) td {
     color: #3D806B;
     text-decoration: underline;
 }
+/* Angka NIM berwarna hitam */
+.developer-description,
+.team-description {
+    color: #718096;
+}
+
+.developer-description .nim-number,
+.team-description .nim-number {
+    color: #000000;
+}
+
+/* Instagram tetap hijau */
+.developer-description a,
+.team-description a {
+    color: #579F88;
+    text-decoration: none;
+    font-weight: 500;
+}
